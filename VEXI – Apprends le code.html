@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VEXI – Apprends le code</title>
+<style>
+:root{--bg:#f2f5fb;--card:#fff;--line:#d3dcee;--ink:#0d1a33;--mut:#566789;--cy:#0b86a0;--cyb:#35d9f2;--li:#4c8a12;--lib:#b8f36b;--or:#b86a08;--bad:#d1365f;--badbg:#fde4ea;--okbg:#e6f6d4;--on:#06111f;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080f1f;--card:#111d35;--line:#264068;--ink:#f4f7ff;--mut:#a8b6d3;--cy:#35d9f2;--cyb:#35d9f2;--li:#b8f36b;--lib:#b8f36b;--or:#ffb454;--bad:#ff6f91;--badbg:#3a1827;--okbg:#1c3317;--on:#06111f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#080f1f;--card:#111d35;--line:#264068;--ink:#f4f7ff;--mut:#a8b6d3;--cy:#35d9f2;--cyb:#35d9f2;--li:#b8f36b;--lib:#b8f36b;--or:#ffb454;--bad:#ff6f91;--badbg:#3a1827;--okbg:#1c3317;--on:#06111f;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#app{max-width:560px;margin:0 auto;padding:16px 18px 28px;min-height:100vh;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.btn{border:0;border-radius:14px;padding:14px 20px;font-weight:700;background:var(--cyb);color:var(--on);box-shadow:0 4px 0 rgba(0,0,0,.28);width:100%}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.btn[disabled]{background:var(--line);color:var(--mut);box-shadow:none;cursor:default}
+.btn.ghost{background:transparent;color:var(--cy);box-shadow:none;border:2px solid var(--line)}
+header.home{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+h1{margin:0;font-size:34px;letter-spacing:.02em}
+.xp{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:6px 14px;font-weight:700;color:var(--or)}
+.sub{color:var(--mut);margin:0 0 18px}
+details{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:22px}
+summary{font-weight:700;cursor:pointer}
+.al{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin:12px 0}
+.al div{border:2px solid var(--line);border-radius:10px;text-align:center;padding:4px 0;font-size:12px;color:var(--mut)}
+.al b{display:block;font-size:17px;color:var(--cy)}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:14px;color:var(--mut)}
+.mg b{color:var(--li)}
+.path{display:flex;flex-direction:column;gap:18px}
+.node{display:flex;align-items:center;gap:14px;background:none;border:0;text-align:left;padding:0}
+.node:nth-child(even){margin-left:42px}
+.node:nth-child(3n){margin-left:20px}
+.dot{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:700;background:var(--cyb);color:var(--on);box-shadow:0 5px 0 rgba(0,0,0,.3);flex:none}
+.node.done .dot{background:var(--lib)}
+.node.lock .dot{background:var(--line);color:var(--mut);box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.node.lock{cursor:default}
+.node strong{display:block}
+.node small{color:var(--mut)}
+.reset{margin-top:30px;background:none;border:0;color:var(--mut);text-decoration:underline;align-self:center}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.x{background:none;border:0;font-size:24px;color:var(--mut);padding:4px 8px}
+.bar{flex:1;height:14px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lib);border-radius:8px;transition:width .3s}
+.hearts{font-weight:700;color:var(--bad)}
+main{flex:1}
+h2{font-size:22px;margin:0 0 18px}
+.big{font-size:30px;font-weight:800;color:var(--cy);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin-bottom:20px;overflow-wrap:anywhere;text-align:center}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;font-size:17px;box-shadow:0 3px 0 var(--line)}
+.opt.sel{border-color:var(--cyb);background:color-mix(in srgb,var(--cyb) 14%,var(--card))}
+.slots{min-height:62px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 10px;margin-bottom:18px}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700;font-size:18px;box-shadow:0 3px 0 var(--line)}
+.tile.gone{visibility:hidden}
+.foot{margin-top:18px;border-radius:16px;padding:14px}
+.foot.ok{background:var(--okbg)}.foot.no{background:var(--badbg)}
+.foot p{margin:0 0 10px;font-weight:700}
+.foot.ok p{color:var(--li)}.foot.no p{color:var(--bad)}
+.end{text-align:center;margin:auto 0}
+.end .big{font-size:48px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const LET='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const SY='NA MI CHI DU NE FU GO HA NI JI KO LU MA SO YO PA KU RI SE TA WU VA WO XI YA ZU'.split(' ');
+const AL={};LET.forEach((l,i)=>AL[l]=SY[i]);
+const MG={'SE+NA':'SHA','LU+WU':'LU','TA+NA':'TYA','MA+NI':'MYA','CHI+NI':'CHI','KU+YO':'KYO','RI+NI':'RYI','VA+NA':'VYA'};
+const lt=k=>k.split('+').map(s=>LET[SY.indexOf(s)]).join(' + ');
+function encW(w){w=w.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();const s=[...w].filter(c=>AL[c]).map(c=>AL[c]),o=[];
+ for(let i=0;i<s.length;){const r=MG[s[i]+'+'+s[i+1]];if(r){o.push(r);i+=2}else{o.push(s[i]);i++}}return o}
+const enc=t=>t.replace(/[A-Za-z\u00c0-\u00ff]+/g,m=>encW(m).join('-'));
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(p,ex,n)=>sh([...new Set(p)].filter(x=>!ex.includes(x))).slice(0,n);
+const opts=(a,p)=>sh([a,...pick(p,[a],3)]);
+const LAB={pas:'ne … pas',à:'à / vers',ça:'ça / ceci',il:'il / elle'},lab=w=>LAB[w]||w;
+const DAYS=[
+{t:'Jour 1 : Saluer',w:['salut','ami','oui','non','merci','au revoir'],p:[['salut, ami !','Salut, mon ami !'],['oui, merci !','Oui, merci !'],['non, merci.','Non, merci.'],['au revoir, ami !','Au revoir, mon ami !']]},
+{t:'Jour 2 : Se repérer',w:['je','tu','il','école','ici'],p:[['je venir à ici.','Je viens ici.'],['tu venir à école ?','Tu viens à l’école ?'],['il aller à école.','Il va à l’école.'],['je attendre ici.','J’attends ici.']]},
+{t:'Jour 3 : Agir',w:['venir','aller','regarder','attendre','comprendre','parler','écouter'],p:[['je venir.','Je viens.'],['tu aller à école.','Tu vas à l’école.'],['je regarder ça.','Je regarde ça.'],['il attendre ici.','Il attend ici.']]},
+{t:'Jour 4 : Questionner',w:['pourquoi','quoi','qui','où'],p:[['tu aller où ?','Tu vas où ?'],['tu regarder quoi ?','Tu regardes quoi ?'],['qui venir ?','Qui vient ?'],['tu venir pourquoi ?','Pourquoi tu viens ?']]},
+{t:'Jour 5 : Réagir',w:['bien','super','drôle','stop'],p:[['ça bien !','C’est bien !'],['ça super !','C’est super !'],['ça drôle !','C’est drôle !'],['stop !','Stop !']]},
+{t:'Jour 6 : Dire non',w:['pas','et','à','maintenant','ça'],p:[['je pas comprendre.','Je ne comprends pas.'],['tu pas aller à école.','Tu ne vas pas à l’école.'],['non, pas maintenant.','Non, pas maintenant.'],['je regarder et écouter.','Je regarde et j’écoute.']]},
+{t:'Jour 7 : Mission duo',w:[],p:[['salut ! tu aller où ?','Salut ! Tu vas où ?'],['je aller à école.','Je vais à l’école.'],['bien ! au revoir, ami !','Bien ! Au revoir, mon ami !']]}];
+DAYS[6].w=DAYS.slice(0,6).flatMap(d=>d.w);DAYS[6].p=[...DAYS[6].p,...DAYS.slice(0,6).flatMap(d=>d.p)];
+const ALLW=[...new Set(DAYS[6].w)].map(lab),ALLP=DAYS.flatMap(d=>d.p.map(x=>x[1]));
+const bank=t=>sh([...t,...pick(SY.concat(Object.values(MG)),t,3)]);
+const bq=(w,q)=>{const t=encW(w);return{k:'b',q,big:w,t,o:bank(t)}};
+function alpha(a,b){const q=[];LET.slice(a,b).forEach(l=>{
+ q.push({k:'c',q:'Quelle syllabe pour cette lettre ?',big:l,o:opts(AL[l],SY),a:AL[l]});
+ q.push({k:'c',q:'Quelle lettre pour cette syllabe ?',big:AL[l],o:opts(l,LET),a:l})});return sh(q).slice(0,10)}
+function fus(){const q=[],R=Object.values(MG).concat(['SHI','TYE','NYA']);
+ Object.entries(MG).forEach(([k,r])=>{q.push({k:'c',q:'Que donne cette fusion ?',big:k.replace('+',' + '),o:opts(r,R),a:r});
+  if(r!=='LU'&&r!=='CHI')q.push({k:'c',q:'Quelles lettres donnent ce son ?',big:r,o:opts(lt(k),Object.keys(MG).map(lt).concat(['S + I','T + I','M + A'])),a:lt(k)})});
+ const b=['salut','ami','ici','merci','rire','tapis','vase'].map(w=>bq(w,'Écris ce mot en code, avec les fusions'));
+ return sh([...sh(q).slice(0,6),...sh(b).slice(0,4)])}
+function day(d){const q=[];[...new Set(d.w)].forEach(w=>{
+ q.push({k:'c',q:'Que signifie ce mot ?',big:enc(w),o:opts(lab(w),ALLW),a:lab(w)});
+ if(!/ /.test(w))q.push(bq(w,'Écris ce mot en code'))});
+ d.p.forEach(([s,f])=>q.push({k:'c',q:'Traduis cette phrase',big:enc(s),o:opts(f,ALLP),a:f}));
+ return sh(q).slice(0,10)}
+const L=[{t:'Alphabet de A à M',s:'13 lettres, 13 syllabes',g:()=>alpha(0,13)},{t:'Alphabet de N à Z',s:'13 lettres, 13 syllabes',g:()=>alpha(13,26)},{t:'Les fusions',s:'Deux sons, un son plus court',g:fus},
+ ...DAYS.map(d=>({t:d.t,s:d.w.slice(0,4).join(', ')+'…',g:()=>day(d)}))];
+let P={xp:0,done:[]};
+try{P=JSON.parse(localStorage.getItem('vexi')||'')||P}catch(e){}
+const save=()=>{try{localStorage.setItem('vexi',JSON.stringify(P))}catch(e){}};
+const $=document.getElementById('app');let S=null;
+function home(){S=null;const first=L.findIndex((_,i)=>!P.done.includes(i));
+ $.innerHTML=`<header class="home"><h1>VEXI</h1><div class="xp">${P.xp} XP</div></header>
+<p class="sub">Apprends à lire et écrire le code, une leçon à la fois.</p>
+<details><summary>Alphabet et fusions</summary><div class="al">${LET.map(l=>`<div><b>${l}</b>${AL[l]}</div>`).join('')}</div>
+<div class="mg">${Object.entries(MG).map(([k,r])=>`<span>${k.replace('+',' + ')} → <b>${r}</b></span>`).join('')}</div></details>
+<div class="path">${L.map((l,i)=>{const d=P.done.includes(i),k=d?'done':(i===first?'':'lock');
+ return `<button class="node ${k}" ${k==='lock'?'disabled':`onclick="start(${i})"`}><span class="dot">${d?'✓':k==='lock'?'🔒':i+1}</span><span><strong>${l.t}</strong><small>${l.s}</small></span></button>`}).join('')}</div>
+<button class="reset" onclick="if(confirm('Effacer ta progression ?')){P={xp:0,done:[]};save();home()}">Effacer ma progression</button>`;scrollTo(0,0)}
+function start(i){const q=L[i].g();S={i,q,n:q.length,done:0,h:3,xp:0,sel:null,ans:[],fb:null};draw()}
+function draw(){const q=S.q[0],f=S.fb;
+ let body=q.k==='c'?q.o.map((o,i)=>`<button class="opt ${S.sel===i?'sel':''}" ${f?'disabled':`onclick="S.sel=${i};draw()"`}>${o}</button>`).join('')
+ :`<div class="slots">${S.ans.map(id=>`<button class="tile" ${f?'disabled':`onclick="S.ans=S.ans.filter(x=>x!==${id});draw()"`}>${q.o[id]}</button>`).join('')}</div>
+ <div class="bank">${q.o.map((o,i)=>`<button class="tile ${S.ans.includes(i)?'gone':''}" ${f?'disabled':`onclick="S.ans.push(${i});draw()"`}>${o}</button>`).join('')}</div>`;
+ const ready=q.k==='c'?S.sel!==null:S.ans.length>0;
+ $.innerHTML=`<div class="top"><button class="x" aria-label="Quitter" onclick="home()">✕</button><div class="bar"><i style="width:${S.done/S.n*100}%"></i></div><div class="hearts">♥ ${S.h}</div></div>
+<main><h2>${q.q}</h2><div class="big">${q.big}</div>${body}</main>
+${f?`<div class="foot ${f.ok?'ok':'no'}"><p>${f.ok?'Bravo !':'Pas tout à fait. Réponse : '+f.c}</p><button class="btn" onclick="next()">Continuer</button></div>`
+:`<div class="foot"><button class="btn" ${ready?'':'disabled'} onclick="check()">Vérifier</button></div>`}`}
+function check(){const q=S.q[0];let ok,c;
+ if(q.k==='c'){ok=q.o[S.sel]===q.a;c=q.a}else{c=q.t.join('-');ok=S.ans.map(i=>q.o[i]).join('-')===c}
+ S.fb={ok,c};if(ok){S.xp+=10;S.done++}else S.h--;draw()}
+function next(){const q=S.q.shift();if(!S.fb.ok&&S.h>0)S.q.push(q);S.sel=null;S.ans=[];S.fb=null;
+ if(S.h<=0)return end(false);if(!S.q.length)return end(true);draw()}
+function end(w){let m;if(w){S.xp+=20;P.xp+=S.xp;if(!P.done.includes(S.i))P.done.push(S.i);save();
+ m=`<div class="big">Leçon terminée</div><h2>+${S.xp} XP</h2><button class="btn" onclick="home()">Continuer</button>`}
+ else m=`<div class="big">Plus de cœurs</div><h2>Relis l’alphabet et les fusions, puis réessaie.</h2><button class="btn" onclick="start(${S.i})">Réessayer</button><p></p><button class="btn ghost" onclick="home()">Retour</button>`;
+ $.innerHTML=`<div class="end">${m}</div>`}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&S){const b=document.querySelector('.foot .btn');if(b&&!b.disabled)b.click()}});
+home();
+</script>
+</body>
+</html>
